@@ -1,0 +1,14 @@
+'Preguntar, no estoy segura de que esperaban que hiciera
+@startuml SecuenciaAlquiler
+
+
+participant Aeropuerto
+participant Alquiler
+
+-> Aeropuerto: registrarAlquiler(posicion, avion, unCliente, cantDias)
+Aeropuerto -> Alquiler: crear(cliente, fecha, avion, unCliente)
+Alquiler -> Aeropuerto:
+<-Aeropuerto 
+
+
+@enduml

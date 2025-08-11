@@ -1,0 +1,43 @@
+@startuml DiagramaAlquilerAviones
+
+class Alquiler {
+  - datosCliente: String
+  - fechaInicio: LocalDateTime
+  - fechaFin: LocalDateTime
+  - posEstacionamiento: int
+  - avion: Avion
+}
+
+abstract class Avion {
+  - matricula: String
+  - envergadura: double
+  - añoFabricacion: int
+}
+
+class Aeropuerto {
+  - nombre: String
+  - valorAdicional: double = 250.0
+}
+
+class AvionReaccion extends Avion {
+  - numMotores: int
+}
+
+class AvionHelice extends Avion {
+  - potenciaHP: int
+  --
+  + calcularModuloEspecial(): double
+}
+
+class AvionComercial extends Avion {
+  - potenciaHP: int
+  - capacidadPasajeros: int
+  --
+  + calcularModuloEspecial(): double
+}
+
+' Relaciones
+Alquiler "1" --> "1" Avion
+Aeropuerto "1" --> "*" Alquiler
+
+@enduml
