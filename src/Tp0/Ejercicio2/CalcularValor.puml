@@ -5,7 +5,7 @@
     participant unAlquiler
     participant unAvion
 
-    ->unAlquiler: calcularValor()
+    ->unAlquiler: calcularValor(valorAdicional)
 
     activate unAlquiler
 
@@ -19,9 +19,11 @@
     MP
     end note
     unAvion -> unAlquiler:modulo 
-    deactivate unAvion
+    deactivate unAvion 
+
     note right of unAlquiler
     valor<- horas *modulo
+            + valorAdicional
     end note
     <-unAlquiler: valor
     deactivate unAlquiler

@@ -1,0 +1,16 @@
+SuperClase Instrumento
+    -tocar() -> imprime "Instrumento.tocar()"
+    -tipo() -> retorna "instrumento"
+    afinar() -> vacio
+
+SubClase de Instrumento: Sibrescriben tocar() y tipo()
+    -Guitarra
+    -Piano
+    -Saxofon
+SubClase de Guitarra(herencia multiple)
+    -Guzla -> sobrescribe tocar() y afinar()
+    -ukelele -> sobrescribe tocar() y tipo()
+
+Clase Musica
+    - afinar(Instrumento i): llama al metodo tocar()
+    -afinarTodo (Instrumento []e): aplica afinar() a cada elemento del array

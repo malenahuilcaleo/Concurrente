@@ -1,0 +1,39 @@
+@startuml DiagramaClases
+    Class Persona{
+        -DNI
+        -direccion
+        -nombre
+        -fechaNacimiento
+        -sexo
+    }
+    Class Empleado extends Persona{
+        -legajo
+        -fechaIngreso
+        -salioBase
+        ---
+        +calcularAntiguedad():int
+        +calcularSalario(): double
+        +calcularAdicional():double
+
+    }
+    Class Empresa{
+        -empleados
+        ---
+        +agregarEmpleado(Empleado):void
+        +mostrarSalarios(): String
+    }
+    Class Administrativo extends Empleado{
+        -categoria
+        -asistencia
+        
+    }
+    Class Desarrollador extends Empleado{
+        -rol: String
+        -titulo: String
+    }
+
+    Empresa "1"  -> "*" Empleado
+
+@enduml
+
+'

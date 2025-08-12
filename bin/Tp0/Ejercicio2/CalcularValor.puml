@@ -1,0 +1,107 @@
+
+'Nota por no poder usar :Clase para diferenciar instancias de Clase uso la notacion unaClase 
+'Diagrama calcularValor() -Polimorfismo puro-
+@startuml secuencia 
+    participant unAlquiler
+    participant unAvion
+
+    ->unAlquiler: calcularValor(valorAdicional)
+
+    activate unAlquiler
+
+    note right of unAlquiler
+    valor<- 0
+    end note
+    unAlquiler -> unAlquiler: calcularHoras() : horas
+    unAlquiler -> unAvion: calcularModulo()
+    activate unAvion
+    note right of unAvion 
+    MP
+    end note
+    unAvion -> unAlquiler:modulo 
+    deactivate unAvion 
+
+    note right of unAlquiler
+    valor<- horas *modulo
+            + valorAdicional
+    end note
+    <-unAlquiler: valor
+    deactivate unAlquiler
+@enduml
+
+'Diagrama calcular Modulo  de avion -Polimorfismo por refinamiento-
+@startuml calcularModuloAvion
+
+    participant unAvion
+
+    ->unAvion: calcularModulo()
+    activate unAvion
+    note right of unAvion
+    valor<- 0
+    end note 
+
+    unAvion-> Avion : getAdicional()
+    Avion-> unAvion: adicional
+
+    note right of unAvion
+    valor<- 20*adicional
+    end note 
+    <- unAvion: modulo
+
+    deactivate unAvion
+
+@enduml
+
+'Diagrama calcular modulo de avion a reaccion -Polimorfismo por refinamiento-
+@startuml calcularModuloReaccion
+    participant unAvionReaccion
+
+    ->unAvionReaccion: calcularModulo()
+    activate unAvionReaccion
+    note right of unAvionReaccion
+    moduloReaccion<- 0
+    end note
+    unAvionReaccion -> unAvionReaccion : super calcularModulo() : modulo
+    note right of unAvionReaccion
+    moduloReaccion<- modulo + numMotores
+    end note
+
+    <- unAvionReaccion: moduloReaccion
+    deactivate unAvionReaccion
+@enduml
+
+'Diagrama calcular modulo de avion Helice -Polimorfismo por refinamiento-
+@startuml calcularModuloHelice
+    participant unAvionHelice
+
+    ->unAvionHelice: calcularModulo()
+    activate unAvionHelice
+    note right of unAvionHelice
+    moduloHelice<- 0
+    end note
+    unAvionHelice -> unAvionHelice : super calcularModulo() : modulo
+    note right of unAvionHelice
+    moduloHelice<- modulo + potenciaHP
+    end note
+
+    <- unAvionHelice: moduloHelice
+    deactivate unAvionHelice
+@enduml
+
+'Diagrama calcular modulo de avion Comercial-Polimorfismo por refinamiento-
+@startuml calcularModuloComercial
+    participant unAvionComercial
+
+    ->unAvionComercial: calcularModulo()
+    activate unAvionComercial
+    note right of unAvionComercial
+    moduloComercial<- 0
+    end note
+    unAvionComercial -> unAvionComercial : super calcularModulo() : modulo
+    note right of unAvionComercial
+    moduloComercial<- modulo + potenciaHp + cantPasajeros
+    end note
+
+    <- unAvionComercial: moduloComercial
+    deactivate unAvionComercial
+@enduml
